@@ -314,6 +314,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .marquee__set img { display: block; width: auto; height: 56px; }
 .marquee__set .m-gymkha { height: 40px; }
 .marquee__set .m-bitebox, .marquee__set .m-mushroot { height: 76px; }
+.marquee__set .m-nuam { height: 64px; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
 
@@ -376,6 +377,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .marquee__set img { height: 40px; }
   .marquee__set .m-gymkha { height: 28px; }
   .marquee__set .m-bitebox, .marquee__set .m-mushroot { height: 54px; }
+  .marquee__set .m-nuam { height: 46px; }
 }
 @media (max-width: 600px) {
   .hero { padding: 40px 0 48px; }
