@@ -30,6 +30,27 @@
     window.addEventListener('resize', function () { if (window.innerWidth > 900) setMenu(false); });
   }
 
+  /* Numbers band: count up once it scrolls into view */
+  var counters = document.querySelectorAll('[data-count]');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (counters.length && 'IntersectionObserver' in window && !still) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target, end = parseInt(el.getAttribute('data-count'), 10), start = null;
+        io.unobserve(el);
+        function step(t) {
+          if (start === null) start = t;
+          var k = Math.min((t - start) / 1400, 1);
+          el.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 3))));
+          if (k < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (el) { el.textContent = '0'; io.observe(el); });
+  }
+
   /* Contact form
      With data-endpoint set (for example a Formspree URL) it posts there.
      Without one it opens the visitor's email app with the details filled in. */
